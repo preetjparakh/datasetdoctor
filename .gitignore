@@ -1,0 +1,16 @@
+@"
+__pycache__/
+.venv/
+venv/
+env/
+.env
+.env.*
+*.pyc
+*.pyo
+.streamlit/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+"@ | Set-Content .gitignore

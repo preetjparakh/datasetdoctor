@@ -1,0 +1,6 @@
+issue_type,TP,TN,FP,FN,precision,recall,f1,column_accuracy
+missing_values,20,20,0,0,1.0,1.0,1.0,1.0
+duplicates,20,20,0,0,1.0,1.0,1.0,
+outliers,20,20,0,0,1.0,1.0,1.0,1.0
+categorical_inconsistency,20,20,0,0,1.0,1.0,1.0,1.0
+numeric_looking_text,20,20,0,0,1.0,1.0,1.0,1.0

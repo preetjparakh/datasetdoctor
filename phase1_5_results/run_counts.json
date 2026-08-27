@@ -1,0 +1,27 @@
+{
+  "missing_values": {
+    "positive": 20,
+    "negative": 20,
+    "skipped_positive": 0
+  },
+  "duplicates": {
+    "positive": 20,
+    "negative": 20,
+    "skipped_positive": 0
+  },
+  "outliers": {
+    "positive": 20,
+    "negative": 20,
+    "skipped_positive": 0
+  },
+  "categorical_inconsistency": {
+    "positive": 20,
+    "negative": 20,
+    "skipped_positive": 0
+  },
+  "numeric_looking_text": {
+    "positive": 20,
+    "negative": 20,
+    "skipped_positive": 0
+  }
+}

@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Dataset Doctor</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            width: 100%;
+            height: 100%;
+        }
+
+        body {
+
+            background: #050806;
+
+            color: #f4f7f4;
+
+            font-family: "DM Sans", sans-serif;
+
+            overflow: hidden;
+        }
+
+        /* =====================================================
+           MAIN PAGE
+        ===================================================== */
+
+        .page {
+
+            position: relative;
+
+            width: 100%;
+            height: 100vh;
+
+            overflow: hidden;
+
+            background:
+
+                radial-gradient(
+                    circle at 20% 15%,
+                    rgba(163, 255, 92, 0.10),
+                    transparent 32%
+                ),
+
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(82, 111, 255, 0.08),
+                    transparent 30%
+                ),
+
+                #050806;
+        }
+
+
+        /* =====================================================
+           BACKGROUND GRID
+        ===================================================== */
+
+        .grid {
+
+            position: absolute;
+
+            inset: 0;
+
+            opacity: 0.35;
+
+            background-image:
+
+                linear-gradient(
+                    rgba(255,255,255,0.025) 1px,
+                    transparent 1px
+                ),
+
+                linear-gradient(
+                    90deg,
+                    rgba(255,255,255,0.025) 1px,
+                    transparent 1px
+                );
+
+            background-size: 70px 70px;
+
+            pointer-events: none;
+        }
+
+
+        /* =====================================================
+           GLOW
+        ===================================================== */
+
+        .glow {
+
+            position: absolute;
+
+            width: 600px;
+            height: 600px;
+
+            border-radius: 50%;
+
+            filter: blur(130px);
+
+            pointer-events: none;
+
+            opacity: 0.15;
+
+            animation: floating 14s ease-in-out infinite alternate;
+        }
+
+        .glow.green {
+
+            background: #a7ff62;
+
+            top: -350px;
+
+            left: -250px;
+        }
+
+        .glow.blue {
+
+            background: #596dff;
+
+            right: -350px;
+
+            bottom: -350px;
+
+            animation-delay: 2s;
+        }
+
+
+        @keyframes floating {
+
+            from {
+                transform: translate(0, 0);
+            }
+
+            to {
+                transform: translate(100px, 70px);
+            }
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+
+            position: relative;
+
+            z-index: 5;
+
+            width: 100%;
+
+            height: 90px;
+
+            padding: 0 7%;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+        }
+
+
+        .logo {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: 17px;
+
+            font-weight: 600;
+
+            letter-spacing: -0.02em;
+        }
+
+
+        .logo-box {
+
+            width: 32px;
+            height: 32px;
+
+            border-radius: 9px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: #a7ff62;
+
+            color: #071006;
+
+            font-family: "Space Grotesk", sans-serif;
+
+            font-weight: 700;
+
+            box-shadow:
+                0 0 25px rgba(167,255,98,0.2);
+        }
+
+
+        .system {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 9px;
+
+            color: #66736b;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            letter-spacing: 0.15em;
+
+            text-transform: uppercase;
+        }
+
+
+        .system-dot {
+
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background: #a7ff62;
+
+            box-shadow:
+                0 0 12px #a7ff62;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+
+            position: relative;
+
+            z-index: 3;
+
+            height: calc(100vh - 90px);
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 20px 25px 80px;
+        }
+
+
+        .content {
+
+            max-width: 1050px;
+
+            width: 100%;
+
+            display: flex;
+
+            flex-direction: column;
+
+            align-items: center;
+        }
+
+
+        /* =====================================================
+           EYEBROW
+        ===================================================== */
+
+        .eyebrow {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            padding: 9px 15px;
+
+            border-radius: 50px;
+
+            border: 1px solid rgba(255,255,255,0.08);
+
+            background: rgba(255,255,255,0.025);
+
+            color: #87938c;
+
+            font-size: 10px;
+
+            font-weight: 600;
+
+            letter-spacing: 0.15em;
+
+            text-transform: uppercase;
+
+            backdrop-filter: blur(10px);
+
+            animation:
+                fadeUp 0.8s ease forwards;
+        }
+
+
+        .eyebrow-dot {
+
+            width: 6px;
+            height: 6px;
+
+            border-radius: 50%;
+
+            background: #a7ff62;
+
+            box-shadow:
+                0 0 10px #a7ff62;
+        }
+
+
+        /* =====================================================
+           TITLE
+        ===================================================== */
+
+        h1 {
+
+            margin-top: 32px;
+
+            font-family: "Space Grotesk", sans-serif;
+
+            font-size: clamp(
+                70px,
+                12vw,
+                165px
+            );
+
+            line-height: 0.83;
+
+            letter-spacing: -0.075em;
+
+            font-weight: 600;
+
+            animation:
+                titleIn 1s
+                cubic-bezier(.2,.8,.2,1)
+                forwards;
+        }
+
+
+        .title-white {
+
+            display: block;
+
+            color: #f3f6f3;
+        }
+
+
+        .title-green {
+
+            display: block;
+
+            color: #a7ff62;
+
+            text-shadow:
+                0 0 50px rgba(167,255,98,0.08);
+        }
+
+
+        /* =====================================================
+           DESCRIPTION
+        ===================================================== */
+
+        .description {
+
+            max-width: 600px;
+
+            margin-top: 34px;
+
+            color: #7f8b84;
+
+            font-size: 16px;
+
+            line-height: 1.7;
+
+            animation:
+                fadeUp 1s ease .2s both;
+        }
+
+
+        .description strong {
+
+            color: #cbd4ce;
+
+            font-weight: 500;
+        }
+
+
+        /* =====================================================
+           BUTTON
+        ===================================================== */
+
+        .button-area {
+
+            margin-top: 40px;
+
+            animation:
+                fadeUp 1s ease .35s both;
+        }
+
+
+        .try-button {
+
+            border: none;
+
+            padding: 16px 26px;
+
+            min-width: 190px;
+
+            border-radius: 12px;
+
+            background: #a7ff62;
+
+            color: #071006;
+
+            font-family: "DM Sans", sans-serif;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            cursor: pointer;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            transition:
+                transform .25s ease,
+                box-shadow .25s ease,
+                background .25s ease;
+
+            box-shadow:
+                0 12px 35px
+                rgba(167,255,98,0.10);
+        }
+
+
+        .try-button:hover {
+
+            transform:
+                translateY(-3px);
+
+            background: #b6ff7c;
+
+            box-shadow:
+                0 18px 50px
+                rgba(167,255,98,0.22);
+        }
+
+
+        .arrow {
+
+            font-size: 18px;
+
+            transition:
+                transform .25s ease;
+        }
+
+
+        .try-button:hover .arrow {
+
+            transform:
+                translateX(5px);
+        }
+
+
+        /* =====================================================
+           STATS
+        ===================================================== */
+
+        .stats {
+
+            margin-top: 62px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            animation:
+                fadeUp 1s ease .5s both;
+        }
+
+
+        .stat {
+
+            padding: 0 27px;
+
+            border-right:
+                1px solid rgba(255,255,255,0.08);
+        }
+
+
+        .stat:last-child {
+
+            border-right: none;
+        }
+
+
+        .stat-number {
+
+            font-family:
+                "Space Grotesk",
+                sans-serif;
+
+            font-size: 18px;
+
+            font-weight: 600;
+
+            color: #e0e7e1;
+        }
+
+
+        .stat-label {
+
+            margin-top: 5px;
+
+            color: #59645d;
+
+            font-size: 9px;
+
+            font-weight: 600;
+
+            letter-spacing: 0.12em;
+
+            text-transform: uppercase;
+        }
+
+
+        /* =====================================================
+           BOTTOM
+        ===================================================== */
+
+        .bottom {
+
+            position: absolute;
+
+            left: 7%;
+            right: 7%;
+
+            bottom: 25px;
+
+            z-index: 5;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            color: #3e4842;
+
+            font-size: 9px;
+
+            font-weight: 600;
+
+            letter-spacing: 0.13em;
+
+            text-transform: uppercase;
+        }
+
+
+        .line {
+
+            position: absolute;
+
+            left: 7%;
+            right: 7%;
+
+            bottom: 52px;
+
+            height: 1px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    rgba(167,255,98,0.18),
+                    transparent
+                );
+        }
+
+
+        /* =====================================================
+           PAGE TRANSITION
+        ===================================================== */
+
+        .transition {
+
+            position: fixed;
+
+            inset: 0;
+
+            z-index: 100;
+
+            background: #a7ff62;
+
+            transform:
+                translateY(100%);
+
+            transition:
+                transform
+                .6s
+                cubic-bezier(.76,0,.24,1);
+
+            pointer-events: none;
+        }
+
+
+        .transition.active {
+
+            transform:
+                translateY(0);
+        }
+
+
+        /* =====================================================
+           ANIMATIONS
+        ===================================================== */
+
+        @keyframes fadeUp {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(18px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        @keyframes titleIn {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(35px)
+                    scale(.97);
+
+                filter:
+                    blur(8px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0)
+                    scale(1);
+
+                filter:
+                    blur(0);
+            }
+        }
+
+
+        /* =====================================================
+           MOBILE
+        ===================================================== */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+
+                height: 75px;
+
+                padding:
+                    0 24px;
+            }
+
+
+            .system {
+
+                display: none;
+            }
+
+
+            .hero {
+
+                height:
+                    calc(100vh - 75px);
+
+                padding:
+                    20px 20px 70px;
+            }
+
+
+            h1 {
+
+                font-size:
+                    clamp(
+                        65px,
+                        19vw,
+                        110px
+                    );
+            }
+
+
+            .description {
+
+                font-size: 14px;
+
+                max-width: 430px;
+            }
+
+
+            .stats {
+
+                flex-wrap: wrap;
+
+                gap: 20px;
+            }
+
+
+            .stat {
+
+                padding:
+                    0 14px;
+            }
+
+
+            .bottom {
+
+                display: none;
+            }
+
+
+            .line {
+
+                bottom: 20px;
+
+                left: 24px;
+                right: 24px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="page">
+
+
+        <!-- BACKGROUND -->
+
+        <div class="grid"></div>
+
+        <div class="glow green"></div>
+
+        <div class="glow blue"></div>
+
+
+        <!-- NAVIGATION -->
+
+        <header class="navbar">
+
+            <div class="logo">
+
+                <div class="logo-box">
+                    D
+                </div>
+
+                DATASET DOCTOR
+
+            </div>
+
+
+            <div class="system">
+
+                <div class="system-dot"></div>
+
+                ML BACKED DATA INTELLIGENCE
+
+            </div>
+
+        </header>
+
+
+        <!-- HERO -->
+
+        <main class="hero">
+
+            <div class="content">
+
+
+                <div class="eyebrow">
+
+                    <div class="eyebrow-dot"></div>
+
+                    ANALYZE YOUR DATA
+
+                </div>
+
+
+                <h1>
+
+                    <span class="title-white">
+                        DATASET
+                    </span>
+
+                    <span class="title-green">
+                        DOCTOR
+                    </span>
+
+                </h1>
+
+
+                <p class="description">
+
+                    Diagnose your data before it becomes
+                    a problem.
+
+                    <br>
+
+                    <strong>
+                        Detect quality issues.
+                        Understand their impact.
+                        Build better models.
+                        ML predictions are decision-support signals 
+                        learned from the finance-domain training corpus. 
+                        Statistical evidence shown in the report is computed directly from the uploaded dataset.
+                    </strong>
+
+                </p>
+
+
+                <div class="button-area">
+
+                    <button
+                        class="try-button"
+                        id="tryButton"
+                    >
+
+                        TRY DATASET DOCTOR
+
+                        <span class="arrow">
+                            →
+                        </span>
+
+                    </button>
+
+                </div>
+
+
+                <div class="stats">
+
+
+                    <div class="stat">
+
+                        <div class="stat-number">
+                            32
+                        </div>
+
+                        <div class="stat-label">
+                            Features
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <div class="stat-number">
+                            5
+                        </div>
+
+                        <div class="stat-label">
+                            Quality Issues
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <div class="stat-number">
+                            2
+                        </div>
+
+                        <div class="stat-label">
+                            ML Models
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat">
+
+                        <div class="stat-number">
+                            100
+                        </div>
+
+                        <div class="stat-label">
+                            Point Score
+                        </div>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </main>
+
+
+        <!-- BOTTOM -->
+
+        <div class="line"></div>
+
+
+        <div class="bottom">
+
+            <span>
+                DATASET INTELLIGENCE / 2026
+            </span>
+
+            <span>
+                BUILT FOR BETTER DATA
+            </span>
+
+        </div>
+
+
+        <!-- TRANSITION -->
+
+        <div
+            class="transition"
+            id="transition"
+        ></div>
+
+
+    </div>
+
+
+    <script>
+
+        /*
+         * =====================================================
+         * STREAMLIT APPLICATION
+         * =====================================================
+         *
+         * Your Streamlit app should be running here:
+         *
+         * http://localhost:8501
+         *
+         */
+
+        const STREAMLIT_URL =
+            "http://localhost:8501";
+
+
+        const button =
+            document.getElementById(
+                "tryButton"
+            );
+
+
+        const transition =
+            document.getElementById(
+                "transition"
+            );
+
+
+        button.addEventListener(
+            "click",
+            function () {
+
+                transition.classList.add(
+                    "active"
+                );
+
+
+                setTimeout(
+                    function () {
+
+                        window.location.href =
+                            STREAMLIT_URL;
+
+                    },
+                    600
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

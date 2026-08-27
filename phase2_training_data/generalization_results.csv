@@ -1,0 +1,6 @@
+test_dataset,training_datasets,train_examples,test_examples,mae,rmse,r2
+bank,"german_credit, loan, original, personal_loan",4620,1210,9.922628451319552,10.139508826365933,-5.198854736988119
+german_credit,"bank, loan, original, personal_loan",4620,1210,5.985821576540644,6.906342924483997,-0.8256475542370263
+loan,"bank, german_credit, original, personal_loan",4620,1210,4.7986700966945195,5.386678084562271,-0.007987047360355382
+original,"bank, german_credit, loan, personal_loan",4730,1100,2.2514174722468514,2.534279116248087,0.6059684181738909
+personal_loan,"bank, german_credit, loan, original",4730,1100,2.9600918866975494,3.145935444872327,0.44286253297054723
